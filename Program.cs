@@ -1,3 +1,5 @@
+using Microsoft.Extensions.Configuration;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -7,6 +9,11 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 builder.Services.AddSingleton<MessageService>();
+builder.Services.AddOptions<MessageServiceSettings>()
+                .Bind(builder.Configuration.GetSection("MessageService"))
+                //.ValidateDataAnnotations()
+                //.ValidateOnStart()
+                ;
 
 var app = builder.Build();
 
