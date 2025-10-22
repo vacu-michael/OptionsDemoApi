@@ -1,10 +1,12 @@
+using Microsoft.Extensions.Options;
+
 public class MessageService
 {
     private string _greeting;
 
-    public MessageService(IConfiguration configuration)
+    public MessageService(IOptions<MessageServiceSettings> options)
     {
-        _greeting = configuration["MessageService:Greeting"] ?? throw new InvalidOperationException("Greeting configuration is missing");
+        _greeting = options.Value.Greeting;
     }
 
     public string GetGreeting()

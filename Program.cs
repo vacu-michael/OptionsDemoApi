@@ -11,9 +11,8 @@ builder.Services.AddOpenApi();
 builder.Services.AddSingleton<MessageService>();
 builder.Services.AddOptions<MessageServiceSettings>()
                 .Bind(builder.Configuration.GetSection("MessageService"))
-                //.ValidateDataAnnotations()
-                //.ValidateOnStart()
-                ;
+                .ValidateDataAnnotations()
+                .ValidateOnStart();
 
 var app = builder.Build();
 
